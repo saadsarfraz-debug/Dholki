@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dholki Night · Mishal &amp; Saad</title>
+<meta name="claude:search" content="An interactive digital dholki night invitation card. Guests tap to open it, music plays, and they scratch a gold foil panel to reveal the date, then tap through to the venue on a map. Plum, gold and marigold Mughal-arch design with garlands, lanterns and dholaks. Also called a wedding e-invite or digital shaadi card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+/* ===================== EDIT HERE ===================== */
+:root{
+  --plum:#7b1846; --plum-dk:#5a0f33; --plum-lt:#9a2a5e;
+  --gold:#c9993e; --gold-lt:#f1d48a; --gold-dk:#8f6420;
+  --teal:#1e6a5b; --marigold:#f39a1d; --marigold-dk:#d9650f;
+  --cream:#fbf3e2; --ink:#5a0f33;
+}
+/* ===================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:hidden;background:#240516;font-family:'Cormorant Garamond',Georgia,serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at center,#4d0e2e 0%,#210415 72%)}
+
+#stage{position:relative;display:flex;justify-content:center;padding:12px 0 24px}
+#cardBox{position:relative;flex:none}
+#card{position:absolute;left:0;top:0;width:480px;height:960px;transform-origin:0 0;
+  background:var(--plum-dk);border-radius:6px;
+  box-shadow:0 32px 90px rgba(0,0,0,.72),0 0 0 1px rgba(241,212,138,.28);
+  overflow:hidden;opacity:0;transition:opacity 1s ease}
+#card.show{opacity:1}
+
+#deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- content inside the Mughal arch ---------- */
+#content>*{flex-shrink:0}
+.fit{white-space:nowrap;width:100%;overflow:visible}
+#content{position:absolute;left:94px;right:94px;top:198px;bottom:164px;text-align:center;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;z-index:3}
+
+.introLine{font-style:italic;font-weight:600;font-size:14.5px;line-height:1.18;color:#5c321c;letter-spacing:.2px}
+.subHeader{font-family:'Cinzel',serif;font-weight:700;font-size:12.5px;letter-spacing:4.5px;color:var(--plum);margin-top:2px;
+  text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.title{font-family:'Yatra One','Cinzel Decorative',serif;font-weight:400;font-size:58px;line-height:.98;letter-spacing:2.5px;
+  color:var(--plum);-webkit-text-stroke:.9px #470a28;
+  text-shadow:0 1.5px 0 var(--gold-lt),0 3px 0 var(--gold),0 4.5px 0 var(--gold-dk),0 7px 12px rgba(90,15,51,.28)}
+
+.ribbonRow{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:-2px}
+.ribWing{width:58px;height:24px;flex:none}
+.ribbon{position:relative;font-family:'Cinzel',serif;font-weight:700;font-size:14.5px;letter-spacing:5px;color:var(--plum-dk);
+  padding:3px 22px 2px;background:linear-gradient(180deg,#fae6ad 0%,var(--gold-lt) 35%,var(--gold) 100%);
+  border-top:1px solid #fff7d6;border-bottom:1px solid var(--gold-dk);
+  box-shadow:0 2px 6px rgba(90,15,51,.2)}
+.ribbon:before,.ribbon:after{content:"";position:absolute;top:4px;width:14px;height:100%;background:var(--gold-dk);z-index:-1}
+.ribbon:before{left:-10px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.ribbon:after{right:-10px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+
+.small{font-style:italic;font-weight:600;font-size:15.5px;color:#5c321c;margin-top:1px}
+
+.namesWrap{position:relative;width:100%;padding:5px 0 4px;text-align:center}
+.namesWrap:before{content:"";position:absolute;inset:-6px 4%;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(243,154,29,.16) 0%,rgba(241,212,138,.22) 42%,rgba(241,212,138,0) 74%)}
+.names{display:inline-block;font-family:'Great Vibes',cursive;font-size:46px;line-height:1.12;padding:0 .32em;white-space:nowrap;
+  background:linear-gradient(100deg,#7c5215 0%,#9e6f23 32%,#fff0be 49%,#c9993e 57%,#825718 74%,#9e6f23 100%);
+  background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 2px 5px rgba(143,100,32,.32));
+  animation:shimmer 6s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+.quote{font-style:italic;font-weight:500;font-size:13px;color:#5c321c;line-height:1.15}
+.divider{width:100%;height:24px;margin:0}
+
+/* ---------- scratch to reveal ---------- */
+#scratchWrap{position:relative;width:284px;height:102px;border-radius:10px;padding:3px}
+.cFiligree{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);pointer-events:none;z-index:4}
+#dateBox{position:absolute;inset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1px solid rgba(201,153,62,.75);border-radius:7px;
+  background:radial-gradient(ellipse at center,rgba(255,253,246,.92),rgba(249,236,207,.78));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 0 12px rgba(201,153,62,.2)}
+#dateBox .d{font-family:'Cinzel',serif;font-weight:700;font-size:18.5px;line-height:1.26;color:var(--plum);letter-spacing:.6px}
+#dateBox .t{font-family:'Cinzel',serif;font-weight:600;font-size:12.5px;margin-top:4px;color:#4a2a1a;letter-spacing:1.3px}
+#scratch{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:7px;cursor:grab;touch-action:none;transition:opacity .8s ease;z-index:2}
+#scratch.gone{opacity:0;pointer-events:none}
+.hint{font-size:11.5px;font-style:italic;color:#7a5334;height:13px;line-height:13px;transition:opacity .5s}
+
+.venue{font-family:'Cinzel',serif;font-weight:700;font-size:15.5px;color:var(--plum);letter-spacing:.8px;margin-top:1px}
+.loc{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-weight:600;font-size:11px;letter-spacing:1.3px;
+  color:var(--cream);background:linear-gradient(180deg,var(--plum-lt),var(--plum-dk));border:1px solid var(--gold);
+  padding:5px 15px;border-radius:20px;text-decoration:none;pointer-events:auto;
+  box-shadow:0 2px 7px rgba(90,15,51,.32),inset 0 1px 0 rgba(255,240,200,.35);transition:transform .2s,box-shadow .2s}
+.loc:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(90,15,51,.42)}
+.loc svg{width:12px;height:12px;fill:var(--gold-lt);flex:none}
+.btnRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.loc.rsvp{background:linear-gradient(180deg,#2a8a74,#165446)}
+
+.metas{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:1px}
+.meta{font-family:'Cinzel',serif;font-size:11px;color:#3d2010;letter-spacing:.4px;line-height:1.28}
+.meta b{display:inline;font-weight:700;color:var(--plum);font-size:10.5px;letter-spacing:1.4px;margin-right:4px}
+
+/* ---------- animations ---------- */
+.flame{animation:flick 1.25s infinite alternate ease-in-out;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes flick{0%{transform:scale(1,1);opacity:.95}50%{transform:scale(.88,1.14);opacity:1}100%{transform:scale(1.06,.91);opacity:.86}}
+.swing{animation:swing 3.4s infinite ease-in-out;transform-box:fill-box;transform-origin:50% 0}
+@keyframes swing{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+
+/* ---------- intro overlay ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(201,153,62,.10) 0%,transparent 55%),
+    radial-gradient(ellipse at center,var(--plum) 0%,#2e061b 82%);
+  color:var(--gold-lt);transition:opacity 1s ease,transform 1s ease;padding:20px}
+#intro.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+.introOrn{width:210px;height:26px;opacity:.9}
+.sealWrap{position:relative;width:154px;height:154px;display:flex;align-items:center;justify-content:center;animation:pulse 2.6s infinite ease-in-out}
+.sealSvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}
+.sealText{position:relative;z-index:2;font-family:'Great Vibes',cursive;font-size:33px;line-height:1;color:var(--plum-dk);
+  text-shadow:0 1px 0 rgba(255,245,210,.75);padding:4px 4px 0 0}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+#intro h2{font-family:'Cinzel',serif;font-weight:600;letter-spacing:5px;font-size:13px;opacity:.9}
+#intro h1{font-family:'Cinzel Decorative',serif;font-size:34px;color:#fff1cf;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+#openBtn{font-family:'Cinzel',serif;font-weight:700;letter-spacing:3px;font-size:13.5px;color:var(--plum-dk);cursor:pointer;
+  border:1px solid #fff3c4;padding:13px 32px;border-radius:30px;
+  background:linear-gradient(180deg,#fae29c 0%,#d7a74a 55%,#b88428 100%);
+  box-shadow:0 8px 24px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .15s}
+#openBtn:hover{transform:translateY(-1px)}
+#openBtn:active{transform:scale(.97)}
+
+#muteBtn{position:fixed;top:14px;right:14px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(90,15,51,.88);color:var(--gold-lt);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.4)}
+
+.petal{position:fixed;top:-20px;z-index:12;width:12px;height:12px;border-radius:50% 0 50% 0;pointer-events:none;
+  background:radial-gradient(circle at 30% 30%,#ffd04a,var(--marigold) 60%,var(--marigold-dk));animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <svg class="introOrn" viewBox="0 0 210 26" fill="none">
+    <path d="M12 18 C42 18 58 6 88 14 C96 16 101 10 105 4 C109 10 114 16 122 14 C152 6 168 18 198 18" stroke="#f1d48a" stroke-width="1.2"/>
+    <path d="M55 18 C72 12 86 16 97 20 M155 18 C138 12 124 16 113 20" stroke="#c9993e" stroke-width=".9"/>
+    <circle cx="105" cy="15" r="2.5" fill="#f39a1d"/>
+    <circle cx="12" cy="18" r="2" fill="#f1d48a"/><circle cx="198" cy="18" r="2" fill="#f1d48a"/>
+  </svg>
+  <h2>YOU ARE INVITED</h2>
+  <div class="sealWrap">
+    <svg class="sealSvg" viewBox="0 0 160 160">
+      <defs>
+        <radialGradient id="sealG" cx=".35" cy=".3" r=".7">
+          <stop offset="0" stop-color="#fff0be"/><stop offset=".45" stop-color="#d7a748"/><stop offset=".82" stop-color="#9b6d21"/><stop offset="1" stop-color="#6e4b12"/>
+        </radialGradient>
+      </defs>
+      <g id="sealScallops" fill="url(#sealG)" stroke="#704c12" stroke-width=".8"></g>
+      <circle cx="80" cy="80" r="64" fill="url(#sealG)" stroke="#fff0be" stroke-width="1"/>
+      <circle cx="80" cy="80" r="58" fill="none" stroke="#5a0f33" stroke-width="1" stroke-dasharray="2 3" opacity=".55"/>
+      <circle cx="80" cy="80" r="53" fill="none" stroke="#5a0f33" stroke-width=".8" opacity=".45"/>
+      <path d="M80 30 L83 35 L80 40 L77 35 Z M80 120 L83 125 L80 130 L77 125 Z" fill="#5a0f33" opacity=".45"/>
+    </svg>
+    <div class="sealText">M&amp;S</div>
+  </div>
+  <h1>Dholki Night</h1>
+  <svg class="introOrn" viewBox="0 0 210 26" fill="none">
+    <path d="M12 8 C42 8 58 20 88 12 C96 10 101 16 105 22 C109 16 114 10 122 12 C152 20 168 8 198 8" stroke="#f1d48a" stroke-width="1.2"/>
+    <circle cx="105" cy="11" r="2.5" fill="#f39a1d"/>
+  </svg>
+  <button id="openBtn">TAP TO OPEN</button>
+</div>
+
+
+
+<div id="stage">
+  <div id="cardBox">
+  <div id="card">
+
+    <!-- ===================== MASTER INTRICATE MUGHAL SVG ===================== -->
+    <svg id="deco" viewBox="0 0 480 960" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbf0c4"/><stop offset=".35" stop-color="#e3bc6b"/><stop offset=".7" stop-color="#b8842a"/><stop offset="1" stop-color="#7c5313"/>
+        </linearGradient>
+        <linearGradient id="gGoldH" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#865b17"/><stop offset=".25" stop-color="#e6c070"/><stop offset=".5" stop-color="#fff2c6"/><stop offset=".75" stop-color="#d4a348"/><stop offset="1" stop-color="#865b17"/>
+        </linearGradient>
+        <linearGradient id="gPlumBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#69113b"/><stop offset=".45" stop-color="#831b4c"/><stop offset="1" stop-color="#530c2e"/>
+        </linearGradient>
+        <radialGradient id="gCream" cx=".5" cy=".38" r=".72">
+          <stop offset="0" stop-color="#fffdf7"/><stop offset=".58" stop-color="#fbf1dc"/><stop offset="1" stop-color="#eed8b0"/>
+        </radialGradient>
+        <radialGradient id="gMari" cx=".38" cy=".35" r=".68">
+          <stop offset="0" stop-color="#fff099"/><stop offset=".32" stop-color="#ffb92e"/><stop offset=".7" stop-color="#ea7e10"/><stop offset="1" stop-color="#b54306"/>
+        </radialGradient>
+        <radialGradient id="gMariLt" cx=".4" cy=".38" r=".65">
+          <stop offset="0" stop-color="#fff6bd"/><stop offset=".45" stop-color="#ffd047"/><stop offset="1" stop-color="#e38212"/>
+        </radialGradient>
+        <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff0b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc84a" stop-opacity=".42"/><stop offset="1" stop-color="#ffae2b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#542309"/><stop offset=".25" stop-color="#8f481c"/><stop offset=".5" stop-color="#b86b35"/><stop offset=".78" stop-color="#7d3b14"/><stop offset="1" stop-color="#451b06"/>
+        </linearGradient>
+        <linearGradient id="gTealSilk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2c8f7b"/><stop offset=".5" stop-color="#1a5e50"/><stop offset="1" stop-color="#0e3a31"/>
+        </linearGradient>
+        <linearGradient id="gPlumSilk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b5336e"/><stop offset=".5" stop-color="#7e1948"/><stop offset="1" stop-color="#4c0b29"/>
+        </linearGradient>
+        <linearGradient id="gPillar" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#4e0b2b"/><stop offset=".3" stop-color="#841c4d"/><stop offset=".55" stop-color="#96255a"/><stop offset=".85" stop-color="#69123b"/><stop offset="1" stop-color="#460926"/>
+        </linearGradient>
+
+        <!-- subtle plum brocade pattern -->
+        <pattern id="plumBrocade" width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M14 3 L17 9 L23 12 L17 15 L14 21 L11 15 L5 12 L11 9 Z" fill="none" stroke="#d8b060" stroke-width=".45" opacity=".2"/>
+          <circle cx="14" cy="12" r="1.1" fill="#f1d48a" opacity=".22"/>
+          <circle cx="0" cy="26" r=".9" fill="#f1d48a" opacity=".16"/>
+          <circle cx="28" cy="26" r=".9" fill="#f1d48a" opacity=".16"/>
+        </pattern>
+
+        <!-- ultra-delicate parchment filigree texture -->
+        <pattern id="creamJali" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M22 2 C28 10 34 16 42 22 C34 28 28 34 22 42 C16 34 10 28 2 22 C10 16 16 10 22 2 Z" fill="none" stroke="#cfa866" stroke-width=".45" opacity=".22"/>
+          <circle cx="22" cy="22" r="2.2" fill="none" stroke="#cfa866" stroke-width=".4" opacity=".2"/>
+        </pattern>
+
+        <!-- clip path matching inner Mughal arch -->
+        <clipPath id="archClip">
+          <path d="M74 845 L74 294 C74 268 88 258 95 243 C85 224 98 198 118 192 C116 171 134 150 156 151 C161 131 183 117 204 123 C218 110 233 98 240 84 C247 98 262 110 276 123 C297 117 319 131 324 151 C346 150 364 171 362 192 C382 198 395 224 385 243 C392 258 406 268 406 294 L406 845 Z"/>
+        </clipPath>
+      </defs>
+
+      <!-- 1. TAPESTRY MULTI-BORDER FRAME -->
+      <rect width="480" height="960" fill="#4f0c2c"/>
+      <!-- outer gold rule + emerald teal guard stripe -->
+      <rect x="6" y="6" width="468" height="948" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
+      <rect x="9" y="9" width="462" height="942" fill="#175448" stroke="#e9c87b" stroke-width=".8"/>
+      <!-- floral marigold & gold-vine tapestry band -->
+      <rect x="15" y="15" width="450" height="930" fill="#4a0b29" stroke="url(#gGold)" stroke-width="1.4"/>
+      <!-- inner emerald-teal pearl-bordered band -->
+      <rect x="33" y="33" width="414" height="894" fill="#1b6153" stroke="url(#gGold)" stroke-width="1.3"/>
+      <!-- main inner plum brocade field -->
+      <rect x="41" y="41" width="398" height="878" fill="url(#gPlumBg)" stroke="#f1d48a" stroke-width="1"/>
+      <rect x="41" y="41" width="398" height="878" fill="url(#plumBrocade)"/>
+      <rect x="44" y="44" width="392" height="872" fill="none" stroke="#c9993e" stroke-width=".6" stroke-dasharray="2 2.5" opacity=".75"/>
+
+      <!-- JS populates intricate border rosettes, vine waves, moti beads & corner medallions here -->
+      <g id="tapestryBorder"></g>
+
+      <!-- 2. SPANDREL ARABESQUE VINES (BEL-BOOTI) ON PLUM FIELD -->
+      <g id="spandrelVines" fill="none" stroke="#dfb765" stroke-linecap="round">
+        <!-- upper-left spandrel -->
+        <path d="M56 265 C54 215 68 175 96 142 C118 116 152 96 196 86" stroke-width="1.1" opacity=".65"/>
+        <path d="M76 220 C62 204 64 182 80 174 C93 168 102 180 94 191 C88 199 76 195 76 186" stroke-width=".9" opacity=".6"/>
+        <path d="M112 156 C100 140 105 118 122 114 C135 111 142 124 133 133 C126 140 115 135 117 126" stroke-width=".9" opacity=".6"/>
+        <path d="M156 118 C150 104 158 90 172 90 C182 90 186 101 178 107" stroke-width=".85" opacity=".55"/>
+        <!-- upper-right spandrel (mirrored) -->
+        <path d="M424 265 C426 215 412 175 384 142 C362 116 328 96 284 86" stroke-width="1.1" opacity=".65"/>
+        <path d="M404 220 C418 204 416 182 400 174 C387 168 378 180 386 191 C392 199 404 195 404 186" stroke-width=".9" opacity=".6"/>
+        <path d="M368 156 C380 140 375 118 358 114 C345 111 338 124 347 133 C354 140 365 135 363 126" stroke-width=".9" opacity=".6"/>
+        <path d="M324 118 C330 104 322 90 308 90 C298 90 294 101 302 107" stroke-width=".85" opacity=".55"/>
+        <!-- delicate gold leaves along spandrels -->
+        <g fill="#dfb765" opacity=".5" stroke="none">
+          <path d="M84 166 Q90 156 98 162 Q90 168 84 166 Z"/>
+          <path d="M138 112 Q144 102 152 108 Q144 114 138 112 Z"/>
+          <path d="M64 242 Q54 234 58 224 Q66 232 64 242 Z"/>
+          <path d="M396 166 Q390 156 382 162 Q390 168 396 166 Z"/>
+          <path d="M342 112 Q336 102 328 108 Q336 114 342 112 Z"/>
+          <path d="M416 242 Q426 234 422 224 Q414 232 416 242 Z"/>
+        </g>
+      </g>
+
+      <!-- 3. CARVED MUGHAL COLUMNS (FLUTED SHAFTS, LOTUS CAPITALS & TAAQ NICHES) -->
+      <g id="pillars"></g>
+
+      <!-- 4. MULTI-FOIL CUSPED MUGHAL ARCH (MEHRAB) -->
+      <g id="mehrab">
+        <!-- outer dark plum/gold shadow halo -->
+        <path d="M67 845 L67 294 C67 264 81 254 88 241 C77 220 91 192 111 186 C109 163 129 142 151 143 C158 122 181 108 202 114 C216 101 232 88 240 70 C248 88 264 101 278 114 C299 108 322 122 329 143 C351 142 371 163 369 186 C389 192 403 220 392 241 C399 254 413 264 413 294 L413 845 Z"
+              fill="url(#gGold)" stroke="#530c2e" stroke-width="1.5"/>
+        <!-- main warm cream parchment field -->
+        <path d="M74 845 L74 294 C74 268 88 258 95 243 C85 224 98 198 118 192 C116 171 134 150 156 151 C161 131 183 117 204 123 C218 110 233 98 240 84 C247 98 262 110 276 123 C297 117 319 131 324 151 C346 150 364 171 362 192 C382 198 395 224 385 243 C392 258 406 268 406 294 L406 845 Z"
+              fill="url(#gCream)" stroke="#8f6420" stroke-width="1.4"/>
+        <!-- clipped henna mandalas, paisley filigree watermarks & lace inside arch -->
+        <g clip-path="url(#archClip)">
+          <rect x="70" y="80" width="340" height="770" fill="url(#creamJali)"/>
+          <g id="hennaWatermarks"></g>
+        </g>
+        <!-- delicate inner gold hairline & beaded lace border following arch -->
+        <path d="M79 845 L79 295 C79 271 92 261 100 245 C90 227 102 203 122 197 C120 176 137 156 159 157 C164 137 185 124 205 130 C219 117 233 105 240 92 C247 105 261 117 275 130 C295 124 316 137 321 157 C343 156 360 176 358 197 C378 203 390 227 380 245 C388 261 401 271 401 295 L401 845"
+              fill="none" stroke="#c9993e" stroke-width=".9" opacity=".85"/>
+        <path d="M82.5 845 L82.5 296 C82.5 273 95 263 103 247 C94 229 105 206 125 200 C123 180 140 160 161 161 C166 141 186 129 206 135 C220 122 233 111 240 98 C247 111 260 122 274 135 C294 129 314 141 319 161 C340 160 357 180 355 200 C375 206 386 229 377 247 C385 263 397.5 273 397.5 296 L397.5 845"
+              fill="none" stroke="#c9993e" stroke-width="1.3" stroke-dasharray=".8 3.6" stroke-linecap="round" opacity=".75"/>
+        <!-- crown finial (kalash) atop arch apex -->
+        <path d="M240 55 L243 63 L240 71 L237 63 Z" fill="url(#gGold)"/>
+        <circle cx="240" cy="52" r="2.2" fill="#f6d98d"/>
+      </g>
+
+      <!-- 5. PIERCED-JAALI FANOOS LANTERNS, TEMPLE BELLS & MULTI-PETAL GARLANDS -->
+      <g id="lanterns"></g>
+      <g id="garlands"></g>
+
+      <!-- 6. GRAND DHOLKI LOUNGE VIGNETTE (PERSIAN RUG, BOLSTERS, DHOLAKS, THAALI, DAFLI, DIYAS) -->
+      <g id="bottomScene"></g>
+    </svg>
+
+    <!-- ===================== CARD TYPOGRAPHY & INTERACTIVE CONTENT ===================== -->
+    <div id="content">
+      <div class="title fit">DHOLKI</div>
+
+      <div class="ribbonRow">
+        <svg class="ribWing" viewBox="0 0 60 24" fill="none">
+          <path d="M58 12 C46 12 42 4 30 6 C21 7 18 16 26 18 C32 19 35 13 30 11" stroke="#c9993e" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M45 14 C36 19 22 21 10 15 C5 12 4 7 9 6 C13 5 15 9 12 11" stroke="#c9993e" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="4" cy="14" r="1.6" fill="#f39a1d"/>
+        </svg>
+        <div class="ribbon">NIGHT</div>
+        <svg class="ribWing" viewBox="0 0 60 24" fill="none" style="transform:scaleX(-1)">
+          <path d="M58 12 C46 12 42 4 30 6 C21 7 18 16 26 18 C32 19 35 13 30 11" stroke="#c9993e" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M45 14 C36 19 22 21 10 15 C5 12 4 7 9 6 C13 5 15 9 12 11" stroke="#c9993e" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="4" cy="14" r="1.6" fill="#f39a1d"/>
+        </svg>
+      </div>
+
+      <div class="small fit">join us in celebrating</div>
+      <div class="namesWrap"><div class="names" id="names">Mishal &amp; Saad</div></div>
+
+      <!-- Intricate miniature carved dholak & botanical scrollwork divider -->
+      <svg class="divider" viewBox="0 0 300 26" fill="none">
+        <path d="M8 13 L82 13" stroke="url(#gGoldH)" stroke-width="1"/>
+        <path d="M218 13 L292 13" stroke="url(#gGoldH)" stroke-width="1"/>
+        <path d="M82 13 C92 13 96 6 105 7 C112 8 113 16 107 17 C103 18 101 14 104 12" stroke="#b8842a" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M108 13 C116 7 123 7 129 13 C123 19 116 19 108 13 Z" fill="#f39a1d" opacity=".85"/>
+        <circle cx="90" cy="9" r="1.6" fill="#c9993e"/><circle cx="90" cy="17" r="1.6" fill="#c9993e"/>
+        <path d="M218 13 C208 13 204 6 195 7 C188 8 187 16 193 17 C197 18 199 14 196 12" stroke="#b8842a" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M192 13 C184 7 177 7 171 13 C177 19 184 19 192 13 Z" fill="#f39a1d" opacity=".85"/>
+        <circle cx="210" cy="9" r="1.6" fill="#c9993e"/><circle cx="210" cy="17" r="1.6" fill="#c9993e"/>
+        <!-- miniature carved dholak -->
+        <g transform="translate(150 13)">
+          <path d="M-14 -6 Q0 -9 14 -6 L14 6 Q0 9 -14 6 Z" fill="url(#gWood)" stroke="#6e3b10" stroke-width=".9"/>
+          <rect x="-2.2" y="-7.3" width="4.4" height="14.6" fill="#1e6a5b"/>
+          <path d="M-11 -6 L-6 6 M-6 -7 L-1 7 M1 -7 L6 7 M6 -6 L11 6 M-11 6 L-6 -6 M6 6 L11 -6" stroke="#f5e6c4" stroke-width=".7"/>
+          <ellipse cx="-14" cy="0" rx="2.6" ry="6" fill="#f5e6c4" stroke="#8f6420" stroke-width=".9"/>
+          <ellipse cx="14" cy="0" rx="2.6" ry="6" fill="#f5e6c4" stroke="#8f6420" stroke-width=".9"/>
+        </g>
+      </svg>
+
+      <!-- Gold-filigree framed scratch-to-reveal date card -->
+      <div id="scratchWrap">
+        <div id="dateBox">
+          <div class="d" id="dateText">SATURDAY<br>2 JANUARY 2027</div>
+          <div class="t" id="timeText">6:00 PM ONWARDS</div>
+        </div>
+        <canvas id="scratch"></canvas>
+        <svg class="cFiligree" viewBox="0 0 290 108" fill="none">
+          <!-- 4 delicate gold corner brackets -->
+          <g stroke="#b8842a" stroke-width="1.2" fill="#f6d98d">
+            <path d="M3 22 L3 7 Q3 3 7 3 L24 3" fill="none"/>
+            <path d="M3 14 C8 14 14 8 14 3" fill="none"/>
+            <circle cx="6.5" cy="6.5" r="1.6"/>
+            <path d="M287 22 L287 7 Q287 3 283 3 L266 3" fill="none"/>
+            <path d="M287 14 C282 14 276 8 276 3" fill="none"/>
+            <circle cx="283.5" cy="6.5" r="1.6"/>
+            <path d="M3 86 L3 101 Q3 105 7 105 L24 105" fill="none"/>
+            <path d="M3 94 C8 94 14 100 14 105" fill="none"/>
+            <circle cx="6.5" cy="101.5" r="1.6"/>
+            <path d="M287 86 L287 101 Q287 105 283 105 L266 105" fill="none"/>
+            <path d="M287 94 C282 94 276 100 276 105" fill="none"/>
+            <circle cx="283.5" cy="101.5" r="1.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hint" id="hint">scratch to reveal the date</div>
+
+      <div class="venue fit" id="venueName">VENUE NAME</div>
+      <div class="btnRow">
+      <a class="loc" id="mapLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        LOCATION
+      </a>
+      <a class="loc rsvp" id="rsvpLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.6 1.3 4.9 3.4 6.5L4.6 22l4.2-2.2c1 .3 2.1.4 3.2.4 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>
+        RSVP ON WHATSAPP
+      </a>
+      </div>
+      <div class="metas">
+        <div class="meta fit"><b>DRESS CODE:</b>Festive &amp; Vibrant Traditional</div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<script>
+/* ===================== EDIT HERE ===================== */
+const CONFIG = {
+  mapsUrl:  "https://maps.app.goo.gl/q9gPq1XXe9wYsCu2A",
+  rsvpPhone:"923318812707",   // host WhatsApp number: country code + number, digits only
+  rsvpText: "Assalam o Alaikum! Confirming for Dholki Night of Mishal & Saad on Saturday, 2 January 2027.\nName: \nNumber of guests: ",
+  venue:    "VENUE NAME",
+  time:     "6:00 PM ONWARDS",
+  date:     "SATURDAY<br>2 JANUARY 2027",
+  bpm:      104
+};
+/* ===================================================== */
+
+document.getElementById('mapLink').href = CONFIG.mapsUrl;
+document.getElementById('rsvpLink').href = 'https://wa.me/' + CONFIG.rsvpPhone + '?text=' + encodeURIComponent(CONFIG.rsvpText);
+document.getElementById('venueName').textContent = CONFIG.venue;
+document.getElementById('timeText').textContent = CONFIG.time;
+document.getElementById('dateText').innerHTML = CONFIG.date;
+
+/* shrink any line that is wider than the arch */
+function fitText(){
+  const max = document.getElementById('content').clientWidth;
+  document.querySelectorAll('.fit').forEach(e => {
+    e.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(e).fontSize);
+    while (e.scrollWidth > max && fs > 8){ fs -= 0.5; e.style.fontSize = fs + 'px'; }
+  });
+}
+/* names: measure real ink width (script swashes overhang the text box) */
+function fitNames(){
+  const n = document.getElementById('names'), max = document.getElementById('content').clientWidth - 26;
+  const c = document.createElement('canvas').getContext('2d');
+  let fs = 46;
+  while (fs > 20){
+    c.font = `${fs}px 'Great Vibes', cursive`;
+    const m = c.measureText(n.textContent);
+    const ink = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || m.width);
+    if (ink <= max) break;
+    fs -= 1;
+  }
+  n.style.fontSize = fs + 'px';
+}
+function fitAll(){ fitText(); fitNames(); }
+fitAll();
+document.fonts && document.fonts.ready.then(fitAll);
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+
+/* wax seal scalloped rim on intro overlay */
+(() => {
+  const sg = document.getElementById('sealScallops');
+  let d = '';
+  for (let i = 0; i < 24; i++){
+    const a1 = (i / 24) * Math.PI * 2, a2 = ((i + 0.5) / 24) * Math.PI * 2, a3 = ((i + 1) / 24) * Math.PI * 2;
+    const x1 = 80 + Math.cos(a1)*67, y1 = 80 + Math.sin(a1)*67;
+    const xm = 80 + Math.cos(a2)*74, ym = 80 + Math.sin(a2)*74;
+    const x2 = 80 + Math.cos(a3)*67, y2 = 80 + Math.sin(a3)*67;
+    d += (i === 0 ? `M${x1.toFixed(1)} ${y1.toFixed(1)}` : '') + ` Q${xm.toFixed(1)} ${ym.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+  }
+  el('path', {d: d + ' Z'}, sg);
+})();
+
+/* ---------- fit card to screen ---------- */
+const card = document.getElementById('card');
+const box = document.getElementById('cardBox');
+function fit(){
+  const s = Math.min(innerWidth * 0.94 / 480, 1);
+  card.style.transform = `scale(${s})`;
+  box.style.width = 480 * s + 'px'; box.style.height = 960 * s + 'px';
+}
+addEventListener('resize', fit); fit();
+
+/* =====================================================================
+   INTRICATE BOTANICAL & ARCHITECTURAL SVG GENERATORS
+   ===================================================================== */
+
+/* Delicate multi-layered scalloped marigold blossom */
+function marigold(x, y, r, parent, variant = 0){
+  const g = el('g', {transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`}, parent);
+  // soft drop shadow
+  el('circle', {cx:0, cy:r*0.16, r:r*0.98, fill:'rgba(45,5,22,.32)'}, g);
+  // outer 12-petal scalloped ring
+  let d1 = '';
+  const n1 = 12;
+  for (let i = 0; i < n1; i++){
+    const a1 = (i / n1) * Math.PI * 2, am = ((i + 0.5) / n1) * Math.PI * 2, a2 = ((i + 1) / n1) * Math.PI * 2;
+    const x1 = Math.cos(a1)*r*0.76, y1 = Math.sin(a1)*r*0.76;
+    const xm = Math.cos(am)*r*1.12, ym = Math.sin(am)*r*1.12;
+    const x2 = Math.cos(a2)*r*0.76, y2 = Math.sin(a2)*r*0.76;
+    d1 += (i === 0 ? `M${x1.toFixed(2)} ${y1.toFixed(2)}` : '') + ` Q${xm.toFixed(2)} ${ym.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+  el('path', {d:d1+'Z', fill: variant ? 'url(#gMariLt)' : 'url(#gMari)', stroke:'#b84306', 'stroke-width':0.45}, g);
+
+  // middle 10-petal ruffled layer
+  let d2 = '';
+  const n2 = 10, r2 = r * 0.68;
+  for (let i = 0; i < n2; i++){
+    const a1 = (i / n2) * Math.PI * 2 + 0.2, am = ((i + 0.5) / n2) * Math.PI * 2 + 0.2, a2 = ((i + 1) / n2) * Math.PI * 2 + 0.2;
+    const x1 = Math.cos(a1)*r2*0.7, y1 = Math.sin(a1)*r2*0.7;
+    const xm = Math.cos(am)*r2*1.1, ym = Math.sin(am)*r2*1.1;
+    const x2 = Math.cos(a2)*r2*0.7, y2 = Math.sin(a2)*r2*0.7;
+    d2 += (i === 0 ? `M${x1.toFixed(2)} ${y1.toFixed(2)}` : '') + ` Q${xm.toFixed(2)} ${ym.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+  el('path', {d:d2+'Z', fill:'url(#gMariLt)', stroke:'#c95608', 'stroke-width':0.4}, g);
+
+  // inner 6-petal rosette & warm glowing stamen core
+  let d3 = '';
+  for (let i = 0; i < 6; i++){
+    const a1 = (i / 6) * Math.PI * 2, am = ((i + 0.5) / 6) * Math.PI * 2, a2 = ((i + 1) / 6) * Math.PI * 2;
+    const x1 = Math.cos(a1)*r*0.24, y1 = Math.sin(a1)*r*0.24;
+    const xm = Math.cos(am)*r*0.44, ym = Math.sin(am)*r*0.44;
+    const x2 = Math.cos(a2)*r*0.24, y2 = Math.sin(a2)*r*0.24;
+    d3 += (i === 0 ? `M${x1.toFixed(2)} ${y1.toFixed(2)}` : '') + ` Q${xm.toFixed(2)} ${ym.toFixed(2)} ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+  el('path', {d:d3+'Z', fill:'#ffe47a', stroke:'#d46b08', 'stroke-width':0.35}, g);
+  el('circle', {cx:0, cy:0, r:r*0.15, fill:'#c94e06'}, g);
+  el('circle', {cx:-r*0.04, cy:-r*0.04, r:r*0.08, fill:'#fff3b0'}, g);
+}
+
+/* Delicate 5-petal mogra / jasmine blossom */
+function jasmine(x, y, r, parent){
+  const g = el('g', {transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`}, parent);
+  for (let i = 0; i < 5; i++){
+    const a = (i * 72) * Math.PI / 180;
+    el('circle', {cx:(Math.cos(a)*r*0.52).toFixed(2), cy:(Math.sin(a)*r*0.52).toFixed(2), r:(r*0.52).toFixed(2), fill:'#fffdf7', stroke:'#d6c39e', 'stroke-width':0.35}, g);
+  }
+  el('circle', {cx:0, cy:0, r:(r*0.32).toFixed(2), fill:'#f4c44e'}, g);
+}
+
+/* Deep emerald mango leaf */
+function mangoLeaf(x, y, deg, scale, parent){
+  const g = el('g', {transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg}) scale(${scale})`}, parent);
+  el('path', {d:'M0 0 C5 -4 11 -4 16 0 C11 4 5 4 0 0 Z', fill:'#1a6b58', stroke:'#d9b261', 'stroke-width':0.45}, g);
+  el('path', {d:'M1 0 L14 0', stroke:'#8fd4be', 'stroke-width':0.4, opacity:.75}, g);
+}
+
+/* ---------- 1. TAPESTRY MULTI-BORDER ---------- */
+(() => {
+  const TB = document.getElementById('tapestryBorder');
+
+  // Fine gold wave in outer teal guard band (x/y = 12)
+  let waveT = 'M18 12', waveB = 'M18 948', waveL = 'M12 18', waveR = 'M468 18';
+  for (let x = 18; x < 462; x += 12){
+    waveT += ` Q${x+3} 9.5 ${x+6} 12 Q${x+9} 14.5 ${x+12} 12`;
+    waveB += ` Q${x+3} 945.5 ${x+6} 948 Q${x+9} 950.5 ${x+12} 948`;
+  }
+  for (let y = 18; y < 942; y += 12){
+    waveL += ` Q9.5 ${y+3} 12 ${y+6} Q14.5 ${y+9} 12 ${y+12}`;
+    waveR += ` Q465.5 ${y+3} 468 ${y+6} Q470.5 ${y+9} 468 ${y+12}`;
+  }
+  [waveT, waveB, waveL, waveR].forEach(d => el('path', {d, fill:'none', stroke:'#e8c67a', 'stroke-width':0.6, opacity:.8}, TB));
+
+  // Repeating marigold & curved gold vine motif along top/bottom (y=24, y=936) and left/right (x=24, x=456)
+  function vineUnit(x, y, rot){
+    const g = el('g', {transform:`translate(${x} ${y}) rotate(${rot})`}, TB);
+    el('path', {d:'M-11 0 C-7 -5 -3 -5 0 0 C3 5 7 5 11 0', fill:'none', stroke:'#d9b15f', 'stroke-width':0.85}, g);
+    el('path', {d:'M-7 -3 Q-4 -7 -1 -3 Z M7 3 Q4 7 1 3 Z', fill:'#227866'}, g);
+    el('circle', {cx:-8, cy:2.5, r:1.1, fill:'#f6d98d'}, g);
+    el('circle', {cx:8, cy:-2.5, r:1.1, fill:'#f6d98d'}, g);
+  }
+  for (let x = 46; x <= 434; x += 22){
+    if (((x - 46) / 22) % 2 === 0){
+      marigold(x, 24, 6.2, TB, ((x/22)&1));
+      marigold(x, 936, 6.2, TB, ((x/22)&1));
+    } else {
+      vineUnit(x, 24, 0);
+      vineUnit(x, 936, 0);
+    }
+  }
+  for (let y = 46; y <= 914; y += 22){
+    if (((y - 46) / 22) % 2 === 0){
+      marigold(24, y, 6.2, TB, ((y/22)&1));
+      marigold(456, y, 6.2, TB, ((y/22)&1));
+    } else {
+      vineUnit(24, y, 90);
+      vineUnit(456, y, 90);
+    }
+  }
+
+  // Moti (pearl-bead) chain inside the inner emerald teal band (x/y = 37)
+  let moti = '';
+  for (let x = 44; x <= 436; x += 7.5){
+    el('circle', {cx:x, cy:37, r:1.15, fill:'#fae6b0'}, TB);
+    el('circle', {cx:x, cy:923, r:1.15, fill:'#fae6b0'}, TB);
+  }
+  for (let y = 44; y <= 916; y += 7.5){
+    el('circle', {cx:37, cy:y, r:1.15, fill:'#fae6b0'}, TB);
+    el('circle', {cx:443, cy:y, r:1.15, fill:'#fae6b0'}, TB);
+  }
+
+  // 4 Ornate Corner Floral Medallions
+  [[24,24],[456,24],[24,936],[456,936]].forEach(([cx, cy]) => {
+    const g = el('g', {transform:`translate(${cx} ${cy})`}, TB);
+    el('rect', {x:-16, y:-16, width:32, height:32, fill:'#560d30', stroke:'url(#gGold)', 'stroke-width':1.3}, g);
+    el('rect', {x:-13, y:-13, width:26, height:26, fill:'none', stroke:'#1e6a5b', 'stroke-width':1.4}, g);
+    el('path', {d:'M-12 -12 L12 12 M-12 12 L12 -12', stroke:'#d4a84f', 'stroke-width':0.6, opacity:.6}, g);
+    marigold(0, 0, 8.2, g, 1);
+    [[-10,-10],[10,-10],[-10,10],[10,10]].forEach(([px,py]) => el('circle', {cx:px, cy:py, r:1.3, fill:'#fae6b0'}, g));
+  });
+})();
+
+/* ---------- 2. CARVED MUGHAL COLUMNS ---------- */
+(() => {
+  const P = document.getElementById('pillars');
+  [48, 404].forEach(x => {
+    const g = el('g', {transform:`translate(${x} 294)`}, P);
+    // Tiered lotus capital
+    el('path', {d:'M-4 0 L32 0 L28 10 L0 10 Z', fill:'url(#gGold)', stroke:'#5e3c0b', 'stroke-width':0.8}, g);
+    // Lotus petals on capital
+    for (let i = 0; i < 5; i++){
+      const lx = 1 + i * 5.5;
+      el('path', {d:`M${lx} 10 Q${lx+2.7} 2 ${lx+5.5} 10 Z`, fill:'#b5336e', stroke:'#f1d48a', 'stroke-width':0.6}, g);
+    }
+    el('rect', {x:-2, y:10, width:32, height:5, rx:2, fill:'url(#gGold)'}, g);
+    el('rect', {x:1, y:15, width:26, height:5, fill:'#1e6a5b', stroke:'#e5bf6d', 'stroke-width':0.7}, g);
+
+    // Fluted column shaft
+    el('rect', {x:2, y:20, width:24, height:505, fill:'url(#gPillar)', stroke:'url(#gGold)', 'stroke-width':1.5}, g);
+    // Vertical flutes
+    [7, 11, 17, 21].forEach(fx => el('line', {x1:fx, y1:68, x2:fx, y2:495, stroke:'#d8af5e', 'stroke-width':0.55, opacity:.55}, g));
+
+    // Miniature arched niche (taaq) near top of shaft
+    el('path', {d:'M6 58 L6 34 C6 28 14 24 14 22 C14 24 22 28 22 34 L22 58 Z', fill:'#470926', stroke:'#e6c070', 'stroke-width':0.9}, g);
+    el('path', {d:'M14 31 C17 36 17 44 14 52 C11 44 11 36 14 31 Z', fill:'none', stroke:'#f1d48a', 'stroke-width':0.7}, g);
+    el('circle', {cx:14, cy:42, r:2, fill:'#f39a1d'}, g);
+
+    // Decorative gold floral bands along shaft
+    [64, 185, 315, 445].forEach(by => {
+      el('rect', {x:2, y:by, width:24, height:7, fill:'url(#gGold)'}, g);
+      el('path', {d:`M4 ${by+3.5} L24 ${by+3.5}`, stroke:'#5a0f33', 'stroke-width':1, 'stroke-dasharray':'2 2'}, g);
+    });
+    // Delicate arabesque vine inlay between bands
+    [95, 225, 355].forEach(vy => {
+      el('path', {d:`M14 ${vy} C8 ${vy+16} 20 ${vy+32} 14 ${vy+48} C8 ${vy+64} 20 ${vy+74} 14 ${vy+84}`, fill:'none', stroke:'#e5bf6d', 'stroke-width':0.75, opacity:.65}, g);
+      el('circle', {cx:14, cy:vy+24, r:1.8, fill:'#f39a1d', opacity:.75}, g);
+      el('circle', {cx:14, cy:vy+60, r:1.8, fill:'#f1d48a', opacity:.75}, g);
+    });
+
+    // Moulded lotus pedestal base
+    el('rect', {x:0, y:500, width:28, height:6, rx:2, fill:'url(#gGold)'}, g);
+    for (let i = 0; i < 5; i++){
+      const lx = 1 + i * 5.2;
+      el('path', {d:`M${lx} 506 Q${lx+2.6} 516 ${lx+5.2} 506 Z`, fill:'#1e6a5b', stroke:'#f1d48a', 'stroke-width':0.6}, g);
+    }
+    el('path', {d:'M-3 516 L31 516 L34 526 L-6 526 Z', fill:'url(#gGold)', stroke:'#5e3c0b', 'stroke-width':0.8}, g);
+  });
+})();
+
+/* ---------- 3. HENNA MANDALA & PAISLEY WATERMARKS INSIDE CREAM ARCH ---------- */
+(() => {
+  const H = document.getElementById('hennaWatermarks');
+  function hennaMandala(cx, cy, maxR){
+    const g = el('g', {transform:`translate(${cx} ${cy})`, fill:'none', stroke:'#c49a52', opacity:'.30'}, H);
+    [0.22, 0.38, 0.56, 0.76, 0.94].forEach((f, idx) => {
+      const r = maxR * f;
+      el('circle', {cx:0, cy:0, r:r.toFixed(1), 'stroke-width': idx % 2 ? 0.55 : 0.8}, g);
+      const petals = 12 + idx * 4;
+      let d = '';
+      for (let i = 0; i < petals; i++){
+        const a1 = (i / petals) * Math.PI * 2, am = ((i + 0.5) / petals) * Math.PI * 2, a2 = ((i + 1) / petals) * Math.PI * 2;
+        const rp = r + maxR * 0.11;
+        d += `M${(Math.cos(a1)*r).toFixed(1)} ${(Math.sin(a1)*r).toFixed(1)} Q${(Math.cos(am)*rp).toFixed(1)} ${(Math.sin(am)*rp).toFixed(1)} ${(Math.cos(a2)*r).toFixed(1)} ${(Math.sin(a2)*r).toFixed(1)} `;
+      }
+      el('path', {d, 'stroke-width':0.65}, g);
+      // tiny henna dots outside petals
+      if (idx === 2 || idx === 4){
+        for (let i = 0; i < petals; i++){
+          const am = ((i + 0.5) / petals) * Math.PI * 2;
+          el('circle', {cx:(Math.cos(am)*(r + maxR*0.13)).toFixed(1), cy:(Math.sin(am)*(r + maxR*0.13)).toFixed(1), r:1, fill:'#c49a52', stroke:'none'}, g);
+        }
+      }
+    });
+  }
+  // Tucked delicately into upper shoulders, crown & lower corners of the cream arch
+  hennaMandala(240, 88, 68);
+  hennaMandala(92, 235, 76);
+  hennaMandala(388, 235, 76);
+  hennaMandala(82, 650, 92);
+  hennaMandala(398, 650, 92);
+
+  // Delicate paisley (ambi) flourishes rising from lower arch sides
+  [[96, 560, 1], [384, 560, -1]].forEach(([x, y, sx]) => {
+    const g = el('g', {transform:`translate(${x} ${y}) scale(${sx} 1)`, fill:'none', stroke:'#c49a52', 'stroke-width':0.75, opacity:'.32'}, H);
+    el('path', {d:'M0 40 C-18 32 -22 4 -6 -12 C8 -26 28 -16 24 4 C21 18 8 22 10 34 C12 24 26 22 30 8'}, g);
+    el('path', {d:'M-2 26 C-11 20 -13 4 -3 -5 C5 -13 17 -7 15 4'}, g);
+    for (let k = -8; k <= 24; k += 8) el('circle', {cx:4, cy:k, r:1.2, fill:'#c49a52'}, g);
+  });
+})();
+
+/* ---------- 4. PIERCED-JAALI FANOOS LANTERNS ---------- */
+(() => {
+  const L = document.getElementById('lanterns');
+  [[105, 1.1], [375, 0]].forEach(([x, delay]) => {
+    const g = el('g', {class:'swing', style:`animation-delay:${delay}s`}, L);
+    // Beaded brass suspension chain
+    el('line', {x1:x, y1:54, x2:x, y2:136, stroke:'#d8af5e', 'stroke-width':1.1}, g);
+    for (let cy = 66; cy <= 126; cy += 12) el('circle', {cx:x, cy:cy, r:1.7, fill:'#fae6b0', stroke:'#8f6420', 'stroke-width':0.4}, g);
+
+    // Warm radial candlelight halo
+    el('circle', {cx:x, cy:178, r:42, fill:'url(#gGlow)'}, g);
+
+    // Top suspension ring & onion dome (gumbad)
+    el('circle', {cx:x, cy:138, r:3, fill:'none', stroke:'url(#gGold)', 'stroke-width':1.3}, g);
+    el('path', {d:`M${x-10} 152 C${x-10} 145 ${x-3} 143 ${x} 139 C${x+3} 143 ${x+10} 145 ${x+10} 152 Z`, fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':0.7}, g);
+    // Pierced neck & wide scalloped eave
+    el('rect', {x:x-7, y:152, width:14, height:4, fill:'#5a0f33', stroke:'url(#gGold)', 'stroke-width':0.7}, g);
+    el('path', {d:`M${x-17} 161 L${x-11} 156 L${x+11} 156 L${x+17} 161 Z`, fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':0.7}, g);
+
+    // Hexagonal lantern glass body (3 visible facets)
+    el('path', {d:`M${x-15} 161 L${x+15} 161 L${x+13} 201 L${x-13} 201 Z`, fill:'rgba(255,230,158,.38)', stroke:'url(#gGold)', 'stroke-width':1.4}, g);
+    // Inner facet mullions
+    el('line', {x1:x-6.5, y1:161, x2:x-5.5, y2:201, stroke:'url(#gGold)', 'stroke-width':1}, g);
+    el('line', {x1:x+6.5, y1:161, x2:x+5.5, y2:201, stroke:'url(#gGold)', 'stroke-width':1}, g);
+    // Delicate cusped arch top inside each glass panel + jaali lattice
+    [-10.5, 0, 10.5].forEach((dx, idx) => {
+      const w = idx === 1 ? 5.5 : 3.8;
+      el('path', {d:`M${x+dx-w} 171 Q${x+dx} 163 ${x+dx+w} 171`, fill:'none', stroke:'#d4a348', 'stroke-width':0.75}, g);
+    });
+    // Fine diamond jaali cross-hatching on side facets
+    for (let jy = 169; jy <= 195; jy += 6.5){
+      el('path', {d:`M${x-14} ${jy} L${x-6} ${jy+5} M${x-6} ${jy} L${x-14} ${jy+5} M${x+6} ${jy} L${x+14} ${jy+5} M${x+14} ${jy} L${x+6} ${jy+5}`, stroke:'#d4a348', 'stroke-width':0.45, opacity:.75}, g);
+    }
+
+    // Glowing wax pillar candle & twin-layered flickering flame inside center panel
+    el('rect', {x:x-2.8, y:187, width:5.6, height:13, rx:1, fill:'#fff6df'}, g);
+    const fl = el('g', {class:'flame'}, g);
+    el('path', {d:`M${x} 171 C${x+5.5} 178 ${x+4.5} 186 ${x} 187 C${x-4.5} 186 ${x-5.5} 178 ${x} 171 Z`, fill:'#ff9d1c'}, fl);
+    el('path', {d:`M${x} 175 C${x+3} 180 ${x+2.5} 185 ${x} 186.5 C${x-2.5} 185 ${x-3} 180 ${x} 175 Z`, fill:'#fff6b8'}, fl);
+
+    // Tiered brass base & hanging pearl/ruby finial drop
+    el('path', {d:`M${x-15} 201 L${x+15} 201 L${x+9} 208 L${x-9} 208 Z`, fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':0.7}, g);
+    el('path', {d:`M${x-5} 208 Q${x} 215 ${x+5} 208 Z`, fill:'url(#gGold)'}, g);
+    el('line', {x1:x, y1:212, x2:x, y2:220, stroke:'#d8af5e', 'stroke-width':0.9}, g);
+    el('circle', {cx:x, cy:222, r:2.2, fill:'#f39a1d', stroke:'#fae6b0', 'stroke-width':0.5}, g);
+  });
+})();
+
+/* ---------- 5. MULTI-PETAL TORAN GARLANDS, JASMINE STRANDS & TEMPLE BELLS ---------- */
+(() => {
+  const G = document.getElementById('garlands');
+
+  // Carved brass temple bells hanging at inner swag junctions
+  function templeBell(x, topY, chainLen, delay, scale = 1){
+    const b = el('g', {class:'swing', style:`animation-delay:${delay}s`}, G);
+    const by = topY + chainLen;
+    el('line', {x1:x, y1:topY, x2:x, y2:by, stroke:'#e2bb68', 'stroke-width':1.1}, b);
+    // Alternating jasmine & marigold buds on bell chain
+    for (let y = topY + 8; y < by - 6; y += 9){
+      if (((y - topY) / 9 | 0) % 2 === 0) jasmine(x, y, 3.2, b);
+      else marigold(x, y, 3.8, b, 1);
+    }
+    const bg = el('g', {transform:`translate(${x} ${by}) scale(${scale})`}, b);
+    // Carved crown loop
+    el('circle', {cx:0, cy:0, r:2.6, fill:'none', stroke:'url(#gGold)', 'stroke-width':1.2}, bg);
+    el('rect', {x:-4, y:2, width:8, height:3.5, rx:1, fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':0.5}, bg);
+    // Flared ridged brass bell dome
+    el('path', {d:'M-4.5 5.5 C-9 8 -10 17 -13 23 L13 23 C10 17 9 8 4.5 5.5 Z', fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':0.8}, bg);
+    el('path', {d:'M-9.2 15.5 Q0 17.5 9.2 15.5 M-10.8 19.5 Q0 21.5 10.8 19.5', fill:'none', stroke:'#785012', 'stroke-width':0.65}, bg);
+    el('ellipse', {cx:0, cy:23, rx:13, ry:2.6, fill:'#785012', stroke:'#f1d48a', 'stroke-width':0.6}, bg);
+    // Clapper drop
+    el('circle', {cx:0, cy:25.8, r:2.6, fill:'url(#gGold)', stroke:'#5e3c0b', 'stroke-width':0.5}, bg);
+  }
+
+  templeBell(142, 54, 48, 0.2, 1.02);
+  templeBell(240, 50, 26, 0.7, 0.88);
+  templeBell(338, 54, 48, 1.3, 1.02);
+
+  // Top Toran Swags: mango-leaf backing + delicate jasmine pearl strands + lush marigold swags
+  const anchors = [46, 142, 240, 338, 434];
+  for (let i = 0; i < anchors.length - 1; i++){
+    const x0 = anchors[i], x1 = anchors[i+1], y0 = 48, sag = (i === 1 || i === 2) ? 28 : 34;
+
+    // Upper draped mogra (jasmine) & gold-bead strand
+    let jPath = `M${x0} ${y0+3} Q${(x0+x1)/2} ${y0+sag*0.72} ${x1} ${y0+3}`;
+    el('path', {d:jPath, fill:'none', stroke:'#e5bf6d', 'stroke-width':0.6, opacity:.7}, G);
+    for (let t = 0.08; t < 0.99; t += 0.085){
+      const x = x0 + (x1 - x0) * t, y = y0 + 2 + (sag * 0.68) * 4 * t * (1 - t);
+      if (((t * 100) | 0) % 2 === 0) jasmine(x, y, 2.7, G);
+      else el('circle', {cx:x, cy:y, r:1.3, fill:'#f6d98d'}, G);
+    }
+
+    // Lower draped jasmine accent strand
+    for (let t = 0.07; t < 0.98; t += 0.08){
+      const x = x0 + (x1 - x0) * t, y = y0 + 11 + (sag + 4) * 4 * t * (1 - t);
+      jasmine(x, y, 2.5, G);
+    }
+
+    // Emerald mango leaves tucked behind main marigold swag
+    for (let t = 0.1; t < 0.95; t += 0.16){
+      const x = x0 + (x1 - x0) * t, y = y0 + sag * 4 * t * (1 - t);
+      mangoLeaf(x, y + 3, 72 + (t - 0.5) * 40, 0.85, G);
+    }
+
+    // Lush primary multi-petal marigold swag
+    for (let t = 0; t <= 1.001; t += 0.095){
+      const x = x0 + (x1 - x0) * t, y = y0 + sag * 4 * t * (1 - t);
+      marigold(x, y, 6.8, G, Math.round(t * 10) % 2);
+    }
+  }
+
+  // Large anchor rosettes where swags meet
+  anchors.forEach((ax, idx) => {
+    marigold(ax, 48, 8.2, G, idx % 2);
+    jasmine(ax, 58, 3.2, G);
+  });
+
+  // Side vertical marigold & jasmine lari garlands ending in ornate latkan tassels
+  [52, 428].forEach((x, idx) => {
+    for (let y = 60; y <= 318; y += 13.5){
+      const wx = x + Math.sin(y / 18) * 1.4;
+      if (((y / 13.5) | 0) % 3 === 0) mangoLeaf(wx + (idx ? -2 : 2), y - 3, idx ? 145 : 35, 0.72, G);
+      marigold(wx, y, 6.4, G, ((y / 13) | 0) % 2);
+      if (y < 310) jasmine(wx, y + 7, 2.4, G);
+    }
+    // Ornate Latkan (jasmine & gold bell tassel)
+    const ty = 329;
+    el('path', {d:`M${x-5} ${ty+4} Q${x} ${ty-2} ${x+5} ${ty+4} Z`, fill:'url(#gGold)'}, G);
+    [-4, 0, 4].forEach(dx => {
+      for (let k = 0; k < 3; k++) el('circle', {cx:x+dx, cy:ty+7+k*3.8, r:1.5, fill:'#fffdf7', stroke:'#d6c39e', 'stroke-width':0.3}, G);
+      el('circle', {cx:x+dx, cy:ty+19, r:1.6, fill:'#f39a1d'}, G);
+    });
+    el('path', {d:`M${x-3.5} ${ty+21} L${x} ${ty+31} L${x+3.5} ${ty+21} Z`, fill:'#d93870'}, G);
+  });
+})();
+
+/* ---------- 6. BOTTOM DHOLKI LOUNGE VIGNETTE ---------- */
+(() => {
+  const B = document.getElementById('bottomScene');
+
+  /* A. Intricate Perspective Mughal / Persian Carpet */
+  const rug = el('g', {}, B);
+  // Outer rug body & fringe
+  el('path', {d:'M56 822 L424 822 L442 918 L38 918 Z', fill:'#6d1439', stroke:'url(#gGold)', 'stroke-width':1.8}, rug);
+  // Delicate gold rug fringe along left/right & bottom edge
+  for (let x = 40; x <= 440; x += 5.5){
+    el('line', {x1:x, y1:918, x2:x + (x-240)*0.015, y2:923, stroke:'#f1d48a', 'stroke-width':0.8, opacity:.8}, rug);
+  }
+  // Emerald teal geometric guard border
+  el('path', {d:'M66 828 L414 828 L429 910 L51 910 Z', fill:'none', stroke:'#196152', 'stroke-width':5}, rug);
+  el('path', {d:'M66 828 L414 828 L429 910 L51 910 Z', fill:'none', stroke:'#e9c677', 'stroke-width':0.9, 'stroke-dasharray':'3 3'}, rug);
+  // Inner crimson-plum carpet field
+  el('path', {d:'M75 833 L405 833 L418 904 L62 904 Z', fill:'#7b1944', stroke:'#d8af5e', 'stroke-width':1}, rug);
+
+  // Corner quarter-medallions on carpet
+  [[78,836,1,1],[402,836,-1,1],[66,901,1,-1],[414,901,-1,-1]].forEach(([cx,cy,sx,sy]) => {
+    el('path', {d:`M${cx} ${cy} L${cx+28*sx} ${cy} Q${cx+20*sx} ${cy+14*sy} ${cx} ${cy+16*sy} Z`, fill:'#196152', stroke:'#e5bf6d', 'stroke-width':0.8}, rug);
+  });
+
+  // Central scalloped Persian floral medallion
+  const med = el('g', {transform:'translate(240 868)'}, rug);
+  el('ellipse', {cx:0, cy:0, rx:88, ry:23, fill:'#184d5c', stroke:'#e9c677', 'stroke-width':1.3}, med);
+  el('ellipse', {cx:0, cy:0, rx:68, ry:17, fill:'#9e2458', stroke:'#f1d48a', 'stroke-width':1}, med);
+  el('ellipse', {cx:0, cy:0, rx:44, ry:11, fill:'#d9881e', stroke:'#fff0be', 'stroke-width':0.9}, med);
+  el('ellipse', {cx:0, cy:0, rx:20, ry:5.2, fill:'#196152', stroke:'#f1d48a', 'stroke-width':0.8}, med);
+  // Stylized arabesque petals radiating from carpet medallion
+  for (let i = 0; i < 12; i++){
+    const a = (i / 12) * Math.PI * 2;
+    el('circle', {cx:(Math.cos(a)*56).toFixed(1), cy:(Math.sin(a)*14).toFixed(1), r:1.8, fill:'#fae6b0'}, med);
+    el('circle', {cx:(Math.cos(a)*78).toFixed(1), cy:(Math.sin(a)*20).toFixed(1), r:1.4, fill:'#f39a1d'}, med);
+  }
+
+  /* B. Silk Bolster Pillows (Gao Takiya) & Zari Floor Cushions behind Dholaks */
+  function bolster(cx, cy, tilt, isLeft){
+    const g = el('g', {transform:`translate(${cx} ${cy}) rotate(${tilt})`}, B);
+    // Floor shadow
+    el('ellipse', {cx:0, cy:20, rx:46, ry:9, fill:'rgba(25,2,12,.45)'}, g);
+    // Cylindrical silk bolster body
+    el('rect', {x:-42, y:-18, width:84, height:36, rx:16, fill:'url(#gPlumSilk)', stroke:'#d8af5e', 'stroke-width':1}, g);
+    // Teal & gold zari brocade bands
+    [-22, 14].forEach(bx => {
+      el('rect', {x:bx, y:-17.5, width:8, height:35, fill:'url(#gTealSilk)', stroke:'#e5bf6d', 'stroke-width':0.7}, g);
+      for (let zy = -13; zy <= 13; zy += 6.5) el('circle', {cx:bx+4, cy:zy, r:1.1, fill:'#fae6b0'}, g);
+    });
+    // Gold buti motifs on silk
+    [-6, 4].forEach(bx => el('path', {d:`M${bx} -4 L${bx+3} 0 L${bx} 4 L${bx-3} 0 Z`, fill:'#e9c677', opacity:.75}, g));
+    // Gathered bolster end & silk tassel
+    const ex = isLeft ? -42 : 42;
+    el('ellipse', {cx:ex, cy:0, rx:7, ry:16, fill:'url(#gTealSilk)', stroke:'url(#gGold)', 'stroke-width':1.2}, g);
+    el('circle', {cx:ex, cy:0, r:3.2, fill:'url(#gGold)'}, g);
+  }
+  bolster(84, 825, -15, true);
+  bolster(396, 825, 15, false);
+
+  // Small crimson-and-gold square floor cushion tucked near right dholak
+  const cush = el('g', {transform:'translate(306 842) rotate(-6)'}, B);
+  el('path', {d:'M-26 0 Q0 -12 26 0 Q0 12 -26 0 Z', fill:'url(#gPlumSilk)', stroke:'url(#gGold)', 'stroke-width':1}, cush);
+  el('ellipse', {cx:0, cy:0, rx:10, ry:4, fill:'none', stroke:'#f1d48a', 'stroke-width':0.7, 'stroke-dasharray':'2 1.5'}, cush);
+  el('circle', {cx:-26, cy:0, r:2, fill:'#f39a1d'}, cush);
+  el('circle', {cx:26, cy:0, r:2, fill:'#f39a1d'}, cush);
+
+  /* C. Twin Hand-Carved Dholaks with Rope Lacing, Tension Rings, Marigold Swags & Tassels */
+  function ornateDholak(cx, cy, flip){
+    const g = el('g', {transform:`translate(${cx} ${cy}) rotate(${flip ? 11 : -11})`}, B);
+    // Ground shadow
+    el('ellipse', {cx:0, cy:31, rx:54, ry:9, fill:'rgba(20,2,10,.48)'}, g);
+
+    // Barrel-curved sheesham wood shell
+    const barrel = 'M-44 -21 Q0 -29 44 -21 L44 21 Q0 29 -44 21 Z';
+    el('path', {d:barrel, fill:'url(#gWood)', stroke:'#3d1705', 'stroke-width':1.3}, g);
+    // Subtle woodgrain highlight
+    el('path', {d:'M-40 -10 Q0 -16 40 -10', fill:'none', stroke:'rgba(255,220,170,.22)', 'stroke-width':3}, g);
+
+    // Ornate central emerald & gold zari belly band
+    el('path', {d:'M-5 -24.8 Q0 -25.2 5 -24.8 L5 24.8 Q0 25.2 -5 24.8 Z', fill:'#196152', stroke:'#e5bf6d', 'stroke-width':0.9}, g);
+    for (let by = -18; by <= 18; by += 7.2) el('path', {d:`M0 ${by-2} L2.2 ${by} L0 ${by+2} L-2.2 ${by} Z`, fill:'#fae6b0'}, g);
+
+    // Gold decorative trim rings near both drumheads
+    [-38, 38].forEach(rx => el('line', {x1:rx, y1:-21.5, x2:rx, y2:21.5, stroke:'#d8af5e', 'stroke-width':1.4}, g));
+
+    // Criss-cross cotton rope lacing (dori) + brass tension rings (chhalla)
+    for (let i = -36; i <= 26; i += 10.5){
+      const yTop = -21.5 - (1 - Math.pow(i/44, 2)) * 3.2;
+      const yBot = 21.5 + (1 - Math.pow((i+5)/44, 2)) * 3.2;
+      el('line', {x1:i, y1:yTop, x2:i+5.2, y2:yBot, stroke:'#f5e7c6', 'stroke-width':1.15}, g);
+      el('line', {x1:i+5.2, y1:yBot, x2:i+10.5, y2:yTop, stroke:'#e2cfa3', 'stroke-width':1.15}, g);
+      // Brass tuning ring at mid-rope
+      el('circle', {cx:i+2.6, cy:0, r:2.1, fill:'none', stroke:'url(#gGold)', 'stroke-width':1.1}, g);
+    }
+
+    // Back drumhead rim & visible front parchment drumhead (pudi)
+    const backX = flip ? 44 : -44, frontX = flip ? -44 : 44;
+    el('ellipse', {cx:backX, cy:0, rx:6, ry:21.5, fill:'#5c280c', stroke:'#8f6420', 'stroke-width':1.2}, g);
+
+    el('ellipse', {cx:frontX, cy:0, rx:11, ry:22.5, fill:'#d9c193', stroke:'#5c280c', 'stroke-width':1.5}, g);
+    el('ellipse', {cx:frontX, cy:0, rx:8.8, ry:18.8, fill:'#fbf0d9', stroke:'#a67b38', 'stroke-width':0.9}, g);
+    // Braided leather gajra border dots around drumhead
+    for (let a = 0; a < 16; a++){
+      const ang = (a / 16) * Math.PI * 2;
+      el('circle', {cx:(frontX + Math.cos(ang)*9.8).toFixed(1), cy:(Math.sin(ang)*20.5).toFixed(1), r:0.9, fill:'#6b3410'}, g);
+    }
+
+    // Draped marigold garland & colourful silk tassels across top of dholak
+    for (let t = 0; t <= 1.01; t += 0.14){
+      const gx = -32 + 64 * t, gy = -21 + Math.sin(t * Math.PI) * 18;
+      marigold(gx, gy, 4.6, g, Math.round(t*10)%2);
+    }
+    [[-20, 12, '#d92b6b'], [0, 16, '#1e826e'], [20, 12, '#f39a1d']].forEach(([tx, ty, col]) => {
+      el('line', {x1:tx, y1:ty-5, x2:tx, y2:ty+2, stroke:'#f1d48a', 'stroke-width':0.9}, g);
+      el('circle', {cx:tx, cy:ty+2, r:1.6, fill:'#fae6b0'}, g);
+      el('path', {d:`M${tx-3.2} ${ty+12} L${tx} ${ty+3} L${tx+3.2} ${ty+12} Z`, fill:col}, g);
+    });
+  }
+  ornateDholak(118, 846, false);
+  ornateDholak(362, 846, true);
+
+  /* D. Ornate Brass Flower Platter (Thaali), Tambourine (Dafli) & Glowing Diyas */
+  // Brass Thaali heaped with marigolds & mogra blossoms (left-center foreground)
+  const th = el('g', {transform:'translate(174 892)'}, B);
+  el('ellipse', {cx:0, cy:4, rx:31, ry:8.5, fill:'rgba(20,2,10,.42)'}, th);
+  el('ellipse', {cx:0, cy:1.5, rx:29, ry:7.8, fill:'url(#gGold)', stroke:'#6e4910', 'stroke-width':1}, th);
+  el('ellipse', {cx:0, cy:0, rx:24, ry:5.8, fill:'#a67422', stroke:'#fae6b0', 'stroke-width':0.6}, th);
+  [[-14,0],[-6,1.5],[4,1.5],[13,0],[-9,-2.5],[8,-2.5],[0,-3]].forEach(([fx,fy], i) => marigold(fx, fy, 4.6, th, i%2));
+  [[-2,-0.5],[5,-1],[-12,-1.5],[10,1.5]].forEach(([jx,jy]) => jasmine(jx, jy, 2.8, th));
+
+  // Wooden Dafli (Tambourine) with brass jingles (right-center foreground)
+  const df = el('g', {transform:'translate(314 888) rotate(-14)'}, B);
+  el('ellipse', {cx:0, cy:6, rx:23, ry:7.5, fill:'rgba(20,2,10,.42)'}, df);
+  el('path', {d:'M-21 0 A21 7.5 0 0 0 21 0 L21 5.5 A21 7.5 0 0 1 -21 5.5 Z', fill:'url(#gWood)', stroke:'#4a1e07', 'stroke-width':0.9}, df);
+  el('ellipse', {cx:0, cy:0, rx:21, ry:7.5, fill:'#f7ebd2', stroke:'#8f5222', 'stroke-width':1.5}, df);
+  el('ellipse', {cx:0, cy:0, rx:17.5, ry:5.6, fill:'none', stroke:'#c9993e', 'stroke-width':0.6, 'stroke-dasharray':'2 2'}, df);
+  // Brass zills (jingle discs) set into wooden rim
+  [-14, -5, 5, 14].forEach(zx => {
+    el('ellipse', {cx:zx, cy:4.3, rx:2.6, ry:1.1, fill:'#fae6b0', stroke:'#785012', 'stroke-width':0.5}, df);
+  });
+
+  // Ornate Brass/Terracotta Diyas with twin-layered flickering flames
+  function ornateDiya(x, y, scale = 1){
+    const d = el('g', {transform:`translate(${x} ${y}) scale(${scale})`}, B);
+    // Warm radial glow on carpet & air
+    el('ellipse', {cx:0, cy:3, rx:22, ry:7, fill:'url(#gGlow)', opacity:.65}, d);
+    el('circle', {cx:0, cy:-11, r:18, fill:'url(#gGlow)'}, d);
+    // Carved bowl with pointed spout toward viewer
+    el('path', {d:'M-12 -3 C-12 5 -5 8 0 8 C5 8 12 5 12 -3 Z', fill:'#9e4916', stroke:'url(#gGold)', 'stroke-width':1}, d);
+    el('ellipse', {cx:0, cy:-3, rx:12, ry:3.6, fill:'#6e2c08', stroke:'#f1d48a', 'stroke-width':0.8}, d);
+    el('ellipse', {cx:0, cy:-2.8, rx:9.5, ry:2.4, fill:'#d98218'}, d);
+    // Gold beaded rim dots
+    for (let bx = -8; bx <= 8; bx += 4) el('circle', {cx:bx, cy:1.8, r:0.8, fill:'#fae6b0'}, d);
+    // Flickering flame
+    const fl = el('g', {class:'flame'}, d);
+    el('path', {d:'M0 -18 C5 -12 4.5 -5 0 -3.5 C-4.5 -5 -5 -12 0 -18 Z', fill:'#ff9914'}, fl);
+    el('path', {d:'M0 -14 C2.6 -10 2.4 -5.5 0 -4 C-2.4 -5.5 -2.6 -10 0 -14 Z', fill:'#fff7c2'}, fl);
+  }
+  ornateDiya(196, 868, 0.92);
+  ornateDiya(124, 898, 0.98);
+  ornateDiya(264, 886, 0.95);
+
+  // Foreground sweeping marigold garlands & scattered petals framing bottom corners
+  for (let t = 0; t <= 1.01; t += 0.14){
+    const lx = 64 + 54 * t, ly = 876 + Math.sin(t * Math.PI) * 26;
+    marigold(lx, ly, 5.4, B, Math.round(t*10)%2);
+    const rx = 416 - 54 * t, ry = 876 + Math.sin(t * Math.PI) * 26;
+    marigold(rx, ry, 5.4, B, (Math.round(t*10)+1)%2);
+  }
+  // Scattered loose blossoms on the Persian carpet
+  [[224,901],[244,897],[284,902],[150,874]].forEach(([px,py], i) => marigold(px, py, 4.2, B, i%2));
+  [[212,892],[254,904],[294,898]].forEach(([jx,jy]) => jasmine(jx, jy, 2.6, B));
+})();
+
+/* =====================================================================
+   ENGRAVED ROYAL GOLD-FOIL SCRATCH-TO-REVEAL CANVAS
+   ===================================================================== */
+const cv = document.getElementById('scratch'), ctx = cv.getContext('2d');
+let revealed = false, drawing = false, moves = 0;
+const CW = 278, CH = 96;
+
+function paintCover(){
+  const dpr = Math.max(2, devicePixelRatio || 1);
+  cv.width = CW * dpr; cv.height = CH * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Rich metallic gold foil sheen
+  const g = ctx.createLinearGradient(0, 0, CW, CH);
+  g.addColorStop(0, '#8f6420');
+  g.addColorStop(.22, '#f3d892');
+  g.addColorStop(.48, '#c8963b');
+  g.addColorStop(.72, '#fff0be');
+  g.addColorStop(1, '#8c601c');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, CW, CH);
+
+  // Fine metallic shimmer grain
+  ctx.globalAlpha = .16;
+  for (let i = 0; i < 240; i++){
+    ctx.fillStyle = Math.random() > .5 ? '#fffbe8' : '#694610';
+    ctx.fillRect(Math.random()*CW, Math.random()*CH, 1.1, 1.1);
+  }
+
+  // Engraved Mughal mandala & damask filigree watermark on foil
+  ctx.globalAlpha = .24;
+  ctx.strokeStyle = '#5e3b09';
+  ctx.lineWidth = 0.8;
+  [22, 34, 48].forEach(r => {
+    ctx.beginPath(); ctx.arc(CW/2, CH/2, r, 0, Math.PI*2); ctx.stroke();
+    for (let i = 0; i < 16; i++){
+      const a = (i / 16) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(CW/2 + Math.cos(a)*r, CH/2 + Math.sin(a)*r, 3.2, 0, Math.PI*2);
+      ctx.stroke();
+    }
+  });
+  // Left & right engraved lotus rosettes on foil
+  [36, CW - 36].forEach(cx => {
+    for (let i = 0; i < 8; i++){
+      const a = (i / 8) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.ellipse(cx + Math.cos(a)*9, CH/2 + Math.sin(a)*9, 6, 3, a, 0, Math.PI*2);
+      ctx.stroke();
+    }
+  });
+
+  // Crisp double inner engraved border
+  ctx.globalAlpha = .65;
+  ctx.strokeStyle = '#6b4510';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(5, 5, CW - 10, CH - 10);
+  ctx.setLineDash([2, 2.5]);
+  ctx.strokeRect(8.5, 8.5, CW - 17, CH - 17);
+  ctx.setLineDash([]);
+
+  // Royal call-to-action lettering
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(255,249,225,.75)';
+  ctx.font = '700 14.5px Cinzel, serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('✦  SCRATCH TO REVEAL  ✦', CW/2, CH/2 + 1);
+  ctx.fillStyle = '#5a0f33';
+  ctx.fillText('✦  SCRATCH TO REVEAL  ✦', CW/2, CH/2);
+}
+paintCover();
+document.fonts && document.fonts.ready.then(() => { if (!revealed && moves === 0) paintCover(); });
+
+function pos(e){
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * (CW / r.width), (e.clientY - r.top) * (CH / r.height)];
+}
+let last = null;
+function scratchAt(e){
+  const [x, y] = pos(e);
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.lineWidth = 38; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  if (last){ ctx.moveTo(last[0], last[1]); ctx.lineTo(x, y); ctx.stroke(); }
+  else { ctx.arc(x, y, 19, 0, Math.PI*2); ctx.fill(); }
+  last = [x, y];
+  ctx.globalCompositeOperation = 'source-over';
+  if (++moves % 6 === 0) checkReveal();
+}
+function checkReveal(){
+  if (revealed) return;
+  const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  let clear = 0, total = 0;
+  for (let i = 3; i < d.length; i += 64){ total++; if (d[i] < 40) clear++; }
+  if (clear / total > 0.44) reveal();
+}
+function reveal(){
+  revealed = true;
+  cv.classList.add('gone');
+  document.getElementById('hint').style.opacity = 0;
+  const r = cv.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2);
+}
+cv.addEventListener('pointerdown', e => { drawing = true; last = null; cv.setPointerCapture(e.pointerId); scratchAt(e); });
+cv.addEventListener('pointermove', e => { if (drawing) scratchAt(e); });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { drawing = false; last = null; checkReveal(); }));
+
+/* ---------- falling marigold, jasmine & rose petals ---------- */
+function petal(x, y, dx, dur){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.left = x + 'px'; p.style.top = y + 'px';
+  p.style.setProperty('--dx', dx + 'px'); p.style.setProperty('--r', (Math.random()*720 - 360) + 'deg');
+  p.style.animationDuration = dur + 's';
+  if (Math.random() < .3) p.style.background = 'radial-gradient(circle at 30% 30%,#fff,#f3e3c3)';
+  if (Math.random() < .2) p.style.background = 'radial-gradient(circle at 30% 30%,#ff6f91,#c2185b)';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), dur * 1000);
+}
+function burst(x, y){ for (let i = 0; i < 60; i++) petal(x + (Math.random()-.5)*120, y - Math.random()*40, (Math.random()-.5)*300, 2.5 + Math.random()*2); }
+function ambient(){ petal(Math.random()*innerWidth, -20, (Math.random()-.5)*160, 7 + Math.random()*5); }
+
+/* ---------- open ---------- */
+document.getElementById('openBtn').onclick = () => {
+  document.getElementById('intro').classList.add('hide');
+  card.classList.add('show');
+  fitAll();
+  for (let i = 0; i < 40; i++) setTimeout(ambient, i * 60);
+  setInterval(ambient, 900);
+};
+</script>
+</body>
+</html>
